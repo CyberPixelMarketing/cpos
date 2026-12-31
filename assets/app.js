@@ -40,4 +40,8 @@ if(vo){const says=$$('.said p',vo),res=$$('.res',vo),dots=$$('.dots button:not(.
  matchMedia('(prefers-reduced-motion:reduce)').matches?stop():play()}
 // demo sign-in details
 $$('.copy').forEach(b=>b.onclick=()=>{const done=m=>{b.textContent=m;setTimeout(()=>b.textContent=T('Copy','نسخ'),1600)};navigator.clipboard?.writeText(b.dataset.c).then(()=>done(T('Copied','تم النسخ')),()=>done(T('Select it','حدّده')))??done(T('Select it','حدّده'))});
+// tell Google Ads when a visitor opens WhatsApp or taps to call
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a||e.defaultPrevented||typeof gtag!=='function')return;
+ const l=a.href.startsWith('https://wa.me/971552466153')?'iI0CCOaemNkdEKrxxpUp':a.href.startsWith('tel:')?'WQYQCOmemNkdEKrxxpUp':'';
+ if(l)gtag('event','conversion',{send_to:'AW-11051055274/'+l,value:1,currency:'AED'})});
 }
