@@ -22,9 +22,13 @@ $$('a.cover,a.watch').forEach(a=>a.addEventListener('click',e=>{if(!location.pro
  const f=document.createElement('iframe');f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0'+(AR?'&hl=ar&cc_load_policy=1':'');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=a.dataset.title;
  $('.frame',dlg).replaceChildren(f);$('.src',dlg).textContent=T('Published by '+a.dataset.by+' on YouTube','نشرته قناة '+a.dataset.by+' على يوتيوب');$('.yt',dlg).href=a.href;dlg.showModal()}));
 if(dlg){dlg.addEventListener('close',()=>$('.frame',dlg).replaceChildren());$('.x',dlg).onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()}}
+// visitors who came from a Google ad say so in their WhatsApp message
+let ad=/[?&](gclid|gbraid|wbraid)=/.test(location.search);try{if(ad)sessionStorage.cposAd='1';ad=ad||sessionStorage.cposAd==='1'}catch{}
+const via=T('I found you through your Google ad.','وصلت إليكم من إعلان جوجل.');
+if(ad)$$('a.wa').forEach(a=>a.href+=encodeURIComponent('\n'+via));
 // demo request goes out as a WhatsApp message the visitor sends
 const form=$('#demo');
-if(form){const wa=$('#wa');const link=()=>{const d=new FormData(form);const t=[T('Hello CPOS, I would like a demo.','مرحباً سيبوس، أود حجز عرض.'),T('Name: ','الاسم: ')+d.get('name'),T('Business: ','النشاط: ')+d.get('biz'),T('Branches: ','الفروع: ')+d.get('branches'),T('Interested in: ','مهتم بـ: ')+d.get('need'),d.get('msg')&&T('Message: ','الرسالة: ')+d.get('msg')].filter(Boolean).join('\n');wa.href='https://wa.me/971552466153?text='+encodeURIComponent(t)};
+if(form){const wa=$('#wa');const link=()=>{const d=new FormData(form);const t=[T('Hello CPOS, I would like a demo.','مرحباً سيبوس، أود حجز عرض.'),T('Name: ','الاسم: ')+d.get('name'),T('Business: ','النشاط: ')+d.get('biz'),T('Branches: ','الفروع: ')+d.get('branches'),T('Interested in: ','مهتم بـ: ')+d.get('need'),d.get('msg')&&T('Message: ','الرسالة: ')+d.get('msg'),ad&&via].filter(Boolean).join('\n');wa.href='https://wa.me/971552466153?text='+encodeURIComponent(t)};
  form.addEventListener('input',link);link();wa.addEventListener('click',e=>{link();if(!form.reportValidity())e.preventDefault()});form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity())wa.click()})}
 // voice examples in the hero
 const vo=$('#voice');
