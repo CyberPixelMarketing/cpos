@@ -196,3 +196,5 @@ main[hidden]{display:none}.menu>li:last-child .drop{inset-inline:auto 0}@media(m
 @media print{.fab{display:none}}
 /* the fixed bar already offers the demo on phones, so the top button would repeat it */
 @media(max-width:940px){.hero .row .btn.wa,.phero .row .btn.wa{display:none}}
+/* home intro: larger text, one demo button (the fixed bar carries it on phones) */
+.hero.sys .lead{font-size:clamp(20px,1.85vw,25px);line-height:1.6;max-width:860px}@media(max-width:940px){.hero.sys .row{display:none}}
